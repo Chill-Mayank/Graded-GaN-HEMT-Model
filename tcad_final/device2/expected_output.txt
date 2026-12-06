@@ -1,23 +1,23 @@
 
-Device 2 final TCAD deck: numbers for the compact model   (original output files of runs n5, n6, n7 and 7 of the 19 n8 snapshots)
+Device 2 final TCAD deck: numbers for the compact model   (original GaN_Dev2 outputs: n5, full n8 with 19 snapshots, n7; run in the repo, 6 Dec)
 
 key           run                                   value  unit         recorded  check  used as
 ns_gate_eq    n5                                2.347e+12  cm^-2        2.35e+12  same   n5: n_s under the gate (README)
 ns_acc_eq     n5                    3.658e+12 / 3.658e+12  cm^-2                         
-vth_lin       n6 (in place of n8)                 -0.8431  V               -0.84  same   n6: V_th (ELR) at 0.05 V
-v1mA_lin      n6 (in place of n8)                 -0.8591  V               -0.86  same   n6: 1 mA/mm
-gm_lin        n6 (in place of n8)         108.5 / -0.7105  mS/mm, V                      
-ss_lin        n6 (in place of n8)                   88.52  mV/dec                        
-vgs_range_lin n6 (in place of n8)               -2.99 / 1  V                             
+vth_lin       n8                                  -0.8422  V               -0.84  same   n6: V_th (ELR) at 0.05 V
+v1mA_lin      n8                                  -0.8592  V               -0.86  same   n6: 1 mA/mm
+gm_lin        n8                            109.3 / -0.72  mS/mm, V                      
+ss_lin        n8                                     88.4  mV/dec                        
+vgs_range_lin n8                                -2.99 / 1  V                             
 vth_sat       n7                                   -1.222  V               -1.22  same   n7: V_th (ELR) at 5 V (-0.84 - 0.38)
 v1mA_sat      n7                                   -1.464  V              -1.464  same   n7: 1 mA/mm (measured -1.457 V [P, Fig. 6(b)])
 gm_sat        n7                          395.9 / -0.5113  mS/mm, V                      
 id0_sat       n7                                    477.2  mA/mm                         
 ss_sat        n7                                    106.8  mV/dec                        
 vgs_range_sat n7                                -2.99 / 1  V                             
-dibl_shift    n8 -> n7                            -0.3792  V               -0.38  same   DIBL_5V in device2.py
-dibl_sigma    n8 -> n7                             0.0766  V/V                           
-ns_vs_vgs     n8                                   7 rows                                -> dev2_n8_ns.csv
+dibl_shift    n8 -> n7                            -0.3801  V               -0.38  same   DIBL_5V in device2.py
+dibl_sigma    n8 -> n7                            0.07678  V/V                           
+ns_vs_vgs     n8                                  19 rows                                -> dev2_n8_ns.csv
 dns_dv        n8                                3.608e+12  cm^-2/V                       
 d_eff         n8                                    14.55  nm                            
 mu_gate0      n8                                     1384  cm^2/Vs          1380  same   MU_LF in device2.py (cm^2/Vs)
@@ -27,5 +27,7 @@ mu_acc_src    n8                                     1372  cm^2/Vs          1380
 mu_acc_drn    n8                                     1373  cm^2/Vs                       
 voff_fit      n8                                  -0.6295  V               -0.63  same   V_OFF_N8 in device2.py
 u_fit         n8                                3.318e+12  cm^-2/V      3.32e+12  same   C_g''/q fitted with V_OFF (make_figures.py)
+voff_fit_all  n8                                  -0.6341  V                             
+u_fit_all     n8                                 3.33e+12  cm^-2/V                       
 
 wrote d2_numbers.json and dev2_n8_ns.csv

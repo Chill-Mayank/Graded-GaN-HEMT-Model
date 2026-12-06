@@ -19,9 +19,10 @@ Tags: [P] paper · [R14] ref. [14] · [EX] Synopsys GaN example · [CALC] · [AS
 | `run_d2.sh` | mesh and the three runs, one after another; `check` prints start/end time and the model lines of each `.out` | |
 | `d2_extract.py` | every number the compact model takes from TCAD, printed beside the recorded value; reads the outputs in this folder or in a folder given as argument (read only) and writes `d2_numbers.json`, `dev2_n8_ns.csv` to the current folder | |
 | `expected_output.txt` | what `d2_extract.py` printed on the original output files (6 Dec) | |
-| `MD5SUMS` | checksums of the six run files, for `md5sum -c MD5SUMS` | |
+| `MD5SUMS` | checksums of the six run files, for `md5sum -c MD5SUMS`; checked equal to the server's `GaN_Dev2` copies on 6 Dec | |
+| `dev2_n8_ns_all19.csv` | n_s and centroid under the gate at all 19 n8 snapshots | |
 
-Run n6 is not here: n8 is n6 plus TDR snapshots, the same deck otherwise. Over the part of n8's current file that was copied off the server (V_GS −2.99 to −1.87 V), the two agree within 0.014 %. The n8 run took the same solver steps as n6.
+Run n6 is not here: n8 is n6 plus TDR snapshots, the same deck otherwise. Up to V_GS = −1.87 V they took the same solver steps and agree within 0.014 %. From −1.4 V on, n8 also stops at its snapshot voltages, so its points differ slightly: on the full n8 file (server, 6 Dec) V_th at 0.05 V is −0.8422 V against n6's −0.8431 V, and the DIBL shift is −0.3801 V against −0.3792 V.
 
 ## Structure (sde_dvs.cmd)
 
@@ -96,31 +97,37 @@ n_s is eDensity integrated from the barrier top (x = −0.955 µm) down to x = �
 
 ## Expected output
 
-From the original output files (n6's current file in place of n8's; 7 of the 19 snapshots), 6 Dec 2026. Every recorded value is reproduced. The sheet densities agree with `docs/data/dev2_n8_ns.csv` within 0.01 %.
+From the original `GaN_Dev2` outputs (n5, the full n8 file with all 19 snapshots, n7), run in the repo on 6 Dec 2026. The server's Python has no h5py, so it prints only the rows that come from the current files; the V_OFF fit needs `gate.py` and runs only in the repo. Every recorded value is reproduced. Fitting all 19 snapshots instead of the seven used on 16 Nov moves V_OFF by −4.6 mV (−0.6341 V against −0.6295 V), which leaves `V_OFF_N8 = −0.63 V` unchanged. The 19 sheet densities are in `dev2_n8_ns_all19.csv`.
 
 ```
 key           run                                   value  unit         recorded  check  used as
 ns_gate_eq    n5                                2.347e+12  cm^-2        2.35e+12  same   n5: n_s under the gate (README)
-ns_acc_eq     n5                    3.658e+12 / 3.658e+12  cm^-2
-vth_lin       n6 (in place of n8)                 -0.8431  V               -0.84  same   n6: V_th (ELR) at 0.05 V
-v1mA_lin      n6 (in place of n8)                 -0.8591  V               -0.86  same   n6: 1 mA/mm
-gm_lin        n6 (in place of n8)         108.5 / -0.7105  mS/mm, V
-ss_lin        n6 (in place of n8)                   88.52  mV/dec
+ns_acc_eq     n5                    3.658e+12 / 3.658e+12  cm^-2                         
+vth_lin       n8                                  -0.8422  V               -0.84  same   n6: V_th (ELR) at 0.05 V
+v1mA_lin      n8                                  -0.8592  V               -0.86  same   n6: 1 mA/mm
+gm_lin        n8                            109.3 / -0.72  mS/mm, V                      
+ss_lin        n8                                     88.4  mV/dec                        
+vgs_range_lin n8                                -2.99 / 1  V                             
 vth_sat       n7                                   -1.222  V               -1.22  same   n7: V_th (ELR) at 5 V (-0.84 - 0.38)
 v1mA_sat      n7                                   -1.464  V              -1.464  same   n7: 1 mA/mm (measured -1.457 V [P, Fig. 6(b)])
-gm_sat        n7                          395.9 / -0.5113  mS/mm, V
-id0_sat       n7                                    477.2  mA/mm
-ss_sat        n7                                    106.8  mV/dec
-dibl_shift    n8 -> n7                            -0.3792  V               -0.38  same   DIBL_5V in device2.py
-dibl_sigma    n8 -> n7                             0.0766  V/V
-dns_dv        n8                                3.608e+12  cm^-2/V
-d_eff         n8                                    14.55  nm
+gm_sat        n7                          395.9 / -0.5113  mS/mm, V                      
+id0_sat       n7                                    477.2  mA/mm                         
+ss_sat        n7                                    106.8  mV/dec                        
+vgs_range_sat n7                                -2.99 / 1  V                             
+dibl_shift    n8 -> n7                            -0.3801  V               -0.38  same   DIBL_5V in device2.py
+dibl_sigma    n8 -> n7                            0.07678  V/V                           
+ns_vs_vgs     n8                                  19 rows                                -> dev2_n8_ns.csv
+dns_dv        n8                                3.608e+12  cm^-2/V                       
+d_eff         n8                                    14.55  nm                            
 mu_gate0      n8                                     1384  cm^2/Vs          1380  same   MU_LF in device2.py (cm^2/Vs)
 nacc_src      n8                                3.626e+12  cm^-2        3.63e+12  same   N_ACC in device2.py (3.6e12, mean of the two cuts)
 nacc_drn      n8                                3.579e+12  cm^-2        3.58e+12  same   N_ACC in device2.py
 mu_acc_src    n8                                     1372  cm^2/Vs          1380  same   U0_ACC in device2.py (start value)
+mu_acc_drn    n8                                     1373  cm^2/Vs                       
 voff_fit      n8                                  -0.6295  V               -0.63  same   V_OFF_N8 in device2.py
 u_fit         n8                                3.318e+12  cm^-2/V      3.32e+12  same   C_g''/q fitted with V_OFF (make_figures.py)
+voff_fit_all  n8                                  -0.6341  V                             
+u_fit_all     n8                                 3.33e+12  cm^-2/V
 ```
 
 ## Limits of this deck

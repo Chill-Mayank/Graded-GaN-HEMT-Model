@@ -1,0 +1,22 @@
+# Device 2, our Sentaurus TCAD run n8 (= n6 + TDR snapshots), V_DS = 0.05 V: electron sheet density under the gate centre
+# (vertical cut at y = 1.125 um, barrier top to 0.1 um below the channel; d2_extract.py) and the depth of its centroid below the barrier top
+VGS_V,ns_cm-2,centroid_nm
+-1.4,5054.03,15.6661
+-1.3,71695.6,15.5408
+-1.2,989566,15.4251
+-1.1,1.31949e+07,15.3177
+-1,1.67274e+08,15.2163
+-0.9,1.92069e+09,15.119
+-0.8,1.64466e+10,15.0229
+-0.7,8.04754e+10,14.9243
+-0.6,2.48073e+11,14.818
+-0.5,5.02704e+11,14.7015
+-0.4,8.05745e+11,14.5758
+-0.3,1.13803e+12,14.4428
+-0.2,1.49142e+12,14.3037
+-0.1,1.86253e+12,14.1592
+0,2.24889e+12,14.0095
+0.1,2.64849e+12,13.8548
+0.2,3.06096e+12,13.6952
+0.3,3.4866e+12,13.5308
+0.4,3.92555e+12,13.3627
