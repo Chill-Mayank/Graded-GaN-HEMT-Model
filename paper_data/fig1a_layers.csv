@@ -1,0 +1,7 @@
+# Nazir et al., IEEE TED 72(9) 2025, Fig. 1(a): layer shading (gate, AlGaN barrier, graded AlGaN, GaN), edges in um
+# read from the raster shading (colour change along y = 97.5 pt, 1200 dpi), extracted 2026-12-01 (extract_fig1a_2b.py)
+layer,from_um,to_um,thickness_nm
+gate,1.08000,1.05497,25.03
+AlGaN barrier,1.05497,1.04581,9.16
+graded AlGaN,1.04581,1.04000,5.81
+GaN,1.04000,1.00000,40.00
