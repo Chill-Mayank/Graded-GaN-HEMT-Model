@@ -17,6 +17,7 @@
 //   fringing caps   C_GS,Fr, C_GD,Fr, C_DS,Fr [P, Sec. III names them; form not given: constants for now, ASSUME]
 //   gate resistance R_G [ASSUME: not described in the paper; 0 = short]
 //   DIBL           V_OFF(V_DS) = voff + dvoff - sigma (V_DS,i - vdsref) [DEVIATION D5/D6, Step 11; sigma = 0 is the paper]
+//   C_g''          cgform = 0: eps/(2 db + tg) as printed [P]; cgform = 1: eps/(db + tg) [DEVIATION D7, 8 Dec 2026]
 // Temperature is the parameter tdev (300 K, as the Python model), not the simulator temperature.
 
 `include "disciplines.vams"
@@ -43,6 +44,7 @@ module graded_hemt(d, g, s);
   parameter real epsr  = 9.5     from (0:inf);      // relative permittivity [ASSUME, Fig. 4(b) fit]
   parameter real db    = 0.0     from [0:inf);      // m, AlGaN barrier thickness d_AlGaN
   parameter real tg    = 20e-9   from (0:inf);      // m, graded-layer thickness t
+  parameter integer cgform = 0  from [0:1];      // C_g'': 0 = eps/(2 db + tg) as printed [P]; 1 = eps/(db + tg) [DEVIATION D7, 8 Dec 2026]
   parameter real meff  = 0.217   from (0:inf);      // m*/m0 [Fig. 4(a) fit]
   parameter real tdev  = 300.0   from (0:inf);      // K
   // ---- channel
@@ -117,7 +119,7 @@ module graded_hemt(d, g, s);
     phit = `K_B * tdev / `Q_E;
     xdos = meff * `M_0 * `K_B * tdev / (`PI_C * `H_BAR * `H_BAR);      // m^-2
     lnnc = ln(0.25 * pow(2.0 * xdos, 1.5));                           // ln N_C, N_C in m^-3 [P]
-    cg   = epsr * `EPS_0 / (2.0 * db + tg);                           // F/m^2, printed form [P]
+    cg   = (cgform == 1) ? epsr * `EPS_0 / (db + tg) : epsr * `EPS_0 / (2.0 * db + tg);   // F/m^2 [P] or [D7]
     u    = cg / `Q_E;                                                 // m^-2 per V
     mm   = 2.0 / (3.0 * gam);
     teff = db + tg;

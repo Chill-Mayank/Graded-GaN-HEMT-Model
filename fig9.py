@@ -1,6 +1,6 @@
 """
 fig9.py - Step 11b: Device 2 small-signal RF against Fig. 9 of Nazir et al. 2025 (V_DS = 3 V).
-Run:  GAN_DEVICE=2 python3 fig9.py      -> fig9_device2.png, rf_device2.json
+Run:  GAN_DEVICE=2 python3 fig9.py      (GAN_CG=dt: corrected C_g'', D7 -> *_cg outputs)      -> fig9_device2.png, rf_device2.json
 Model: Verilog-A twin (rf_twin.py) with the Step 11a DC parameters (params_device2_dibl.json: DIBL from TCAD, D5).
 RF-device calibration [CALIBRATE, user choice 1B, 18 Nov; DEVIATION D6]:
   1. DVOFF (V_OFF shift) and U0 (access mobility) to the low-frequency g_m = Re(Y21) of Fig. 9(b) at 1-3 GHz:
@@ -16,14 +16,19 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from rf_twin import RF
 from fit2_dibl import BASE, KEY
+import os
+CG = os.environ.get("GAN_CG", "printed")     # "dt": corrected C_g'' = eps/(d + t) [DEVIATION D7, 8 Dec 2026]
+SFX = "_cg" if CG == "dt" else ""
+PFILE = "params_device2_cg.json" if CG == "dt" else "params_device2_dibl.json"
 
 L = lambda f: np.loadtxt(f, delimiter=",", skiprows=3)
 VG, VDS = (-3, -2, -1, 0), 3.0
 Q = {"a": "S21_dB", "b": "gm_mS", "c": "gds_mS", "d": "H21_dB"}
 M = {p: {v: L(f"paper_data/fig9{p}_measured_{q}_VGS{v}.csv") for v in VG} for p, q in Q.items()}
 PM = {p: {v: L(f"paper_data/fig9{p}_paper_model_{q}_VGS{v}.csv") for v in VG} for p, q in Q.items()}
-P = json.load(open("params_device2_dibl.json"))["fitted [CALIBRATE]"]
-OV = {**{k: BASE[k] for k in ("VOFF", "SIGMA", "VDSREF")}, **{KEY[n]: v for n, v in P.items()}}
+PJ = json.load(open(PFILE)); P = PJ["fitted [CALIBRATE]"]
+BASE.update({"VOFF": PJ["dibl [TCAD]"]["v_off_n8"], "CGFORM": CG})
+OV = {**{k: BASE[k] for k in ("VOFF", "SIGMA", "VDSREF", "CGFORM")}, **{KEY[n]: v for n, v in P.items()}}
 FS = np.logspace(9, np.log10(110e9), 60)
 low = lambda a: np.median(a[a[:, 0] < 3, 1])
 
@@ -73,7 +78,7 @@ res(s2.x)
 c = curves(r)
 rf = {"DVOFF_V": s1.x[0], "U0_m2Vs": s1.x[1], "RG_ohm": s2.x[0], "CGSFR_F": s2.x[1] * 1e-15, "CGDFR_F": s2.x[2] * 1e-15,
       "CDSFR_F": s2.x[3] * 1e-15}
-json.dump(rf, open("rf_device2.json", "w"), indent=2)
+json.dump(rf, open(f"rf_device2{SFX}.json", "w"), indent=2)
 print("RF device: DVOFF %.3f V, U0 %.4f m^2/Vs (DC fit %.4f); R_G %.1f ohm, C_GS,Fr %.1f fF, C_GD,Fr %.1f fF, C_DS,Fr %.1f fF"
       % (s1.x[0], s1.x[1], P["u0"], *s2.x))
 print("rms against measured, all biases     this work   paper's model")
@@ -103,5 +108,5 @@ ax[0].legend(frameon=False, fontsize=8)
 fig.suptitle("Device 2, V_DS = 3 V: measured (circles), paper's model (thin), this work (dashed); "
              "RF-device V_OFF shift and U0 from low-f g_m, R_G and fringing C from all four panels", fontsize=10)
 plt.tight_layout()
-plt.savefig("fig9_device2.png", dpi=130)
-print("saved fig9_device2.png, rf_device2.json")
+plt.savefig(f"fig9_device2{SFX}.png", dpi=130)
+print(f"saved fig9_device2{SFX}.png, rf_device2{SFX}.json")

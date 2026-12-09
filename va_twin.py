@@ -61,7 +61,10 @@ class Twin:
         self.phit = KB * c["TEMP"] / Q
         x = c["MEFF"] * M0 * KB * c["TEMP"] / (np.pi * HBAR**2)       # m^-2
         self.lnNC = np.log(0.25 * (2 * x) ** 1.5)                      # ln N_C, N_C in m^-3 [P, below Eq. (1)]
-        self.cg = c["EPSR"] * EPS0 / (2 * c["DB"] + c["TG"])           # F/m^2, printed form [P]
+        # printed form eps/(2d + t) [P, below Eq. (8)] by default; CGFORM = "dt" gives eps/(d + t), the form Gauss's law
+        # and our TCAD n8 support [DEVIATION D7, printed item 13 corrected, 8 Dec 2026]
+        dist = (c["DB"] + c["TG"]) if c.get("CGFORM", "printed") == "dt" else (2 * c["DB"] + c["TG"])
+        self.cg = c["EPSR"] * EPS0 / dist                              # F/m^2
         self.u = self.cg / Q                                           # m^-2 per V
         self.m = 2 / (3 * c["GAMMA"])                                  # [DEVIATION, Step 8c]
         self.teff = c["DB"] + c["TG"]

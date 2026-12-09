@@ -1,0 +1,38 @@
+
+Device 1 final TCAD deck (earlier runs)   (original runs n2, n13-n16 in GaN_Long_Channel, read 6 Dec)
+
+key            run                                 value  unit      recorded  check  source of the recorded value
+nacc_drn       n2                              1.132e+13  cm^-2     1.13e+13  same   N_ACC in device1.py (n2, y = 3.5 um)
+nacc_src       n2                              1.127e+13  cm^-2                      
+chi_top        n2                                   3.28  eV           3.281  same   CHI_TOP in device1.py
+chi_gan        n2                                  3.959  eV           3.959  same   CHI_GAN in device1.py
+x_top          n2                                  0.399  -                          
+pol_grade      n2                                   3.24  uC/cm^2       3.41  DIFF   3.41 behind V_OFF = -1.260 V (recheck 29 Oct, method not recorded)
+pol_dP         n2                                  2.724  uC/cm^2       3.41  DIFF   3.41 behind V_OFF = -1.260 V (recheck 29 Oct, method not recorded)
+v_10mA         n13                               -0.9947  V            -0.78  DIFF   measured -0.78 V [P, Fig. 6(a)]; n13 + 0.215 V
+id_0           n13                                 49.25  mA            39.7  DIFF   n13 shifted 39.7 mA; measured 39.0
+id_3           n13                                 203.3  mA           191.7  DIFF   n13 shifted 191.7 mA; measured 151.9
+gm_2p7         n13                                 53.88  mS            53.8  same   n13 shifted 53.8 mS; measured 32.5
+gm_max         n13                         53.88 / 2.694  mS, V                      
+v_10mA_shift   n13 +0.215 V                      -0.7797  V            -0.78  same   measured -0.78 V [P, Fig. 6(a)]; n13 + 0.215 V
+id_0_shift     n13 +0.215 V                         39.7  mA            39.7  same   n13 shifted 39.7 mA; measured 39.0
+id_3_shift     n13 +0.215 V                        191.7  mA           191.7  same   n13 shifted 191.7 mA; measured 151.9
+gm_2p7_shift   n13 +0.215 V                         53.8  mS            53.8  same   n13 shifted 53.8 mS; measured 32.5
+gm_max_shift   n13 +0.215 V                53.88 / 2.909  mS, V                      
+tmax_3         n13                                 408.8  K                          
+o0_id          n14                  29.39 / 49.24 / 50.2  mA                         
+o0_slope       n14                                0.2342  mA/V                       
+o0_ig0         n14                              1.82e-17  A/mm                       
+o0_tmax        n14                                 340.5  K                          
+o3_id          n15                 30.61 / 184.9 / 207.2  mA                         
+o3_slope       n15                                 4.802  mA/V                       
+o3_ig0         n15                                0.6068  A/mm                       
+o3_tmax        n15                                 408.2  K                          
+n16_at0        n16                              3.13e+12  cm^-2     3.13e+12  same   n16, Step 3e
+n16_at1        n16                             6.387e+12  cm^-2     6.39e+12  same   n16, Step 3e
+n16_v1e11      n16                                -1.188  V            -1.19  same   n16, Step 3e
+n16_slope      n16                             3.257e+12  cm^-2/V                    
+n16_dndv0      n16                              2.94e+12  cm^-2/V                    
+n16_ss         n16                                 66.81  mV/dec                     
+
+wrote d1_numbers.json

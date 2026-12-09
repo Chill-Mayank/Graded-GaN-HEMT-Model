@@ -373,12 +373,21 @@ Each item was checked against the paper's own figures or by re-derivation. The f
 | 10 | Sec. III | $L_G$ = 700 µm | 0.7 µm in the same paragraph | 0.7 µm |
 | 11 | Figs. 6(b), 6(c) | $g_m$ axes in mS and S | printed $g_m$ / slope of printed $I_D$ = 13.3 = 1/0.075 mm at every bias | per mm |
 | 12 | Fig. 7(b) | 14 curves, "−3 V to 1 V", no step | top curve 52 mA against 61.7 mA in Fig. 6(b) at the same bias | labels inferred from Fig. 6(b) |
-| 13 | below Eq. (8) | $C_g'' = \varepsilon/(2d+t)$; barrier term $\sigma d/\varepsilon$ | Gauss's law and our TCAD give $\varepsilon/(d+t)$; the grade charge also acts across the barrier | printed form kept; physics noted |
+| 13 | below Eq. (8) | $C_g'' = \varepsilon/(2d+t)$ | the text sets $V_1 = (\sigma_{AlGaN} - q n_{ch})d/\varepsilon$ **and** $V_2 = V_{Total} - q n_{ch}(d+t)/\varepsilon$, so the barrier drop of $n_{ch}$ is counted twice; Gauss's law and our TCAD give $\varepsilon/(d+t)$, and the paper's own $E_{y,eff} = (V_{g0}-V_m)/(d+t)$ uses $d+t$. Its Fig. 7(c) is reproduced only with $2d+t$, so the paper's code used the printed form | printed form for the replication; $\varepsilon/(d+t)$ as D7 (`fit2_cg.py`) |
 | 14 | Fig. 6(c) | $G_{M2}$, $G_{M3}$ not defined | the paper's $G_{M2}$ is $dG_M/dV_{GS}$; its $G_{M3}$ is a central difference of $G_{M2}$ over ±0.23 V (rms 0.009), about half the exact peak | ours processed the same way |
 | 15 | Fig. 11(b) | $f_T$, $f_{MAX}$ "extracted" | the model values equal a −20 dB/dec extrapolation of its Fig. 11(a) lines; its $U$ line reaches 0 dB near 60 GHz, not 44 | same extraction |
 | 16 | Fig. 10(b) | IM3 ≈ −62 dBc at 25 mA | the published $g_m$ curvature gives −30 to −35 dBc at the measured gate swing; not a termination effect | reported, not matched |
 
 Candidate 17: the S-parameter device of Figs. 8–9 is on at $V_{GS}$ = −2 V, while Fig. 6(b) is off below −1.5 V.
+
+Candidates found on 8 Dec 2026 (numbers to settle with items 17–20), from the paper's full text (`eq8_corrected.py`):
+
+| Item | As printed | Evidence | Form used here |
+|---|---|---|---|
+| $\sigma_{AlGaN}$ in Eq. (8) | not defined numerically | Gauss's law: the barrier field is set by all charge below it, $\vert P(x_{bar})\vert - \vert P(0)\vert$, i.e. the step at the grade top **and** the grade's bulk charge. With the step only, Device 2's $V_{OFF}$ = +0.12 V (normally off, the value behind D4); with both, −0.95 V. TCAD gives −0.63 V; the rest is the relaxed Al₀.₀₄GaN buffer, which Eq. (3) does not include | step + grade (Device 1 unaffected: $d$ = 0) |
+| $\sigma_p = dP/dy$ | sign | bound charge is $\rho = -dP/dy$; the minus sign in Eq. (5) cancels it, so $V_{Total}$ is the (positive) drop | notation only, no numerical effect |
+| gate lines under Eqs. (10), (13) | $(C_g''/q)(V_{g0} - E_F)$ | units: $E_F/q$ (or $\phi_t\eta_F$) | $\phi_t\eta_F$ |
+| Sec. II TCAD list | "piezoelectric polarization (strain), piezoelectric polarization (stress)" | Sentaurus takes one or the other | strain [DEVIATION, all our decks] |
 
 </details>
 
@@ -392,9 +401,10 @@ Candidate 17: the S-parameter device of Figs. 8–9 is on at $V_{GS}$ = −2 V, 
 | D1 | Channel charge from the numerical solution of the paper's charge equations, not the closed form (Eqs. (9)–(15)); $\gamma$ of Eq. (9) enters as $m = 2/(3\gamma)$ | the closed form has no real middle-region root over much of the bias range with the inferable constants; the paper plots the numerical solution as its own reference | removes the $g_m$ notch; with $\gamma$ the turn-on matches the paper's level |
 | D2 | $V_{DSAT}$ uses $\mu$ without the $\theta_{sat}$ factor | keeps $V_{DSAT}$ closed-form | none: $\theta_{sat}$ = 0 |
 | D3 | $n_{total}$ clamped at 1 cm⁻² | Eq. (15) turns negative deep in the off-state | none in any fitted range |
-| D4 | Device 2 $V_{OFF}$ from TCAD (charge + drain-bias shift) | Eq. (8) gives +0.12 V even sign-corrected; the paper prints no value | best-fit $V_{OFF}$ lands 50 mV away |
+| D4 | Device 2 $V_{OFF}$ from TCAD (charge + drain-bias shift) | the printed Eq. (8) gives +0.12 V with $\sigma_{AlGaN}$ taken as the barrier step only; −0.95 V with the grade charge included (8 Dec); neither includes the relaxed-buffer strain of the real stack | best-fit $V_{OFF}$ lands 50 mV away |
 | D5 | Device 2 DIBL: $V_{OFF}$ falls 0.0768 V per volt of $V_{DS}$ (TCAD runs n6 → n7) | Eq. (17) saturates to $g_{ds}$ = 0; measured $g_{ds}$ is 1–5 mS | Fig. 7(b) 3.78 → 1.41 mA; Fig. 6(b) unchanged |
 | D6 | Figs. 8–9 device: own $V_{OFF}$ shift and access mobility | on at $V_{GS}$ = −2 V, unlike Fig. 6(b) | low-frequency $g_m$ within 0.77 mS |
+| D7 | Device 2 gate capacitance $C_g'' = \varepsilon/(d+t)$ instead of the printed $\varepsilon/(2d+t)$ (`fit2_cg.py`, `GAN_CG=dt`; Verilog-A `cgform=1`) | the printed form double-counts the barrier and leaves the charge 38 % below TCAD; Fig. 7(c) of the paper is reproduced only with the printed form, so the replication baseline keeps it | DC fit unchanged (0.177 mA / 0.938 mS); charge within 5-12 % of TCAD; Spectre verified |
 | – | Verilog-A uses the paper's Eq. (2) for $\mathcal{F}_{1/2}$ (Python uses the exact integral) | a circuit simulator cannot integrate cheaply | ≤ 0.33 % on $n$, ≤ 0.30 % on $I_D$ |
 
 Not deviations, but limits on "same to same": the paper prints none of $m^*$, $\varepsilon_r$, $\theta_1$, $\theta_2$, $\gamma$ or the fitted
@@ -409,7 +419,7 @@ values, so these come from its figures or from our fits, each labelled.
 | Label | Meaning |
 |---|---|
 | `[P]` | the paper |
-| `[R#]` | a reference cited by the paper |
+| `[R#]` | a reference cited by the paper (full list with every other source: [REFERENCES.md](REFERENCES.md)) |
 | `[T]` | the first author's PhD thesis |
 | `[TCAD]` | our Sentaurus runs |
 | `[CALC]` | derived by us |

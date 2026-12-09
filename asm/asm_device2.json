@@ -1,0 +1,36 @@
+{
+  "source": "fit_asm_d2.py: ASM-HEMT 101.0.0 (Python, checked vs Spectre asm_gan) fitted to Fig. 6(b)",
+  "fixed": {
+    "l": 5e-08,
+    "w": 3.75e-05,
+    "nf": 2,
+    "lsg": 6e-07,
+    "ldg": 6e-07,
+    "tbar": 1.455e-08,
+    "epsilon": 8.411478422160001e-11,
+    "ns0accs": 3.6e+16,
+    "ns0accd": 3.6e+16,
+    "u0accs": 0.138,
+    "u0accd": 0.138,
+    "u0": 0.138,
+    "eta0": 0.10893858975607723,
+    "vdscale": 5.0,
+    "rdsmod": 1
+  },
+  "fitted [CALIBRATE]": {
+    "voff": -0.6025179294841039,
+    "vsat": 249999.99999956027,
+    "thesat": 9.05875282870591,
+    "nfactor": 1.2603818519834733,
+    "delta": 8.023726633247804,
+    "vsataccs": 249999.99999999997,
+    "mexpaccs": 1.3307877282726457,
+    "rsc": 2.000000000823973e-05
+  },
+  "rms": {
+    "fig6b_ID_mA": 0.24782117559003805,
+    "fig6b_gM_mS": 0.8839854921553499,
+    "fig7b_ID_mA_assumed_labels": 6.03695808778775,
+    "fig7b_ID_mA_labels_from_fig6b": 1.1568863116355035
+  }
+}

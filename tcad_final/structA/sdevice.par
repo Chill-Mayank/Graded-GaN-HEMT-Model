@@ -1,0 +1,34 @@
+LatticeParameters
+{ 
+  * X and Y vectors define the simulation coordinate system relative to the
+  * crystal orientation system.
+    X = (0 0 -1)
+    Y = (1 0  0)
+}
+
+BarrierTunneling "SourceNLM" {
+    mt	= 0.001	 0.001	
+    g	= 1,	 1	
+}
+
+BarrierTunneling "DrainNLM"{
+    mt	= 0.001, 0.001	
+    g	= 1,	 1	
+}
+
+BarrierTunneling "GateNLM"{
+    mt	= 0.25,    1	
+    g	= 1,	1      
+}
+
+ThermionicEmission {
+	Formula= 1
+}
+
+* Device 1: regions "buffer" and "seed" no longer exist.
+* The 1 um GaN ("channel") is the relaxed template under the graded AlGaN.
+Region= "channel" {
+  Piezoelectric_polarization {
+        relax = 1
+  }
+}

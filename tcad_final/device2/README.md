@@ -136,3 +136,12 @@ u_fit_all     n8                                 3.33e+12  cm^-2/V
 - Isothermal. The paper's DC data are continuous-sweep measurements [P], so self-heating may shape the high-current output curves of Fig. 7(b); this deck cannot show it.
 - Traps, background doping, the substrate and the n⁺ contact geometry are assumptions ([EX]/[ASSUME]); none is calibrated to a Device 2 measurement.
 - The mobility is the MaterialDB default for undoped GaN, because no Device 2 Hall data exist in the paper or [14].
+
+## 9 Dec 2026: output conductance check (run n9, no model change)
+
+`n9_full.cmd` = n7 with output curves at V_GS = 0 and -0.5 V (isothermal). Saturation g_ds over V_DS 3-7 V:
+TCAD 1.44 / 1.80 mS; measured DC [P, Fig. 7(b)] 1.35 / 1.75 mS; compact model (DIBL, D5) 2.37 / 2.50 mS.
+TCAD at 3 V: 2.44 / 2.65 mS; measured RF g_ds [P, Fig. 9(c)] about 3.5 mS at a comparable bias.
+Reading: the deck is right at DC (no self-heating needed); the compact model's linear DIBL term overestimates DC g_ds by
+~0.6-0.9 mS (Fig. 7(b) rms 1.40 mA already includes this); the RF excess over TCAD is frequency dispersion (traps, thermal),
+outside both TCAD at DC and the paper's model. Documented as a limitation; the model is not refitted.

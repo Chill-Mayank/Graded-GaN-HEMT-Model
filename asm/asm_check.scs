@@ -1,0 +1,18 @@
+// asm_check.scs - ASM-HEMT (Spectre asm_gan) at default parameters, for checking asm_dc.py
+// Self-heating, traps and gate current off; two cards: access resistance off (c0) and on (c1).
+simulator lang=spectre
+global 0
+parameters vgs=0 vds=0.05
+
+Vg  (g 0)  vsource dc=vgs
+Vd1 (d1 0) vsource dc=vds
+Vd2 (d2 0) vsource dc=vds
+model c0 asm_gan shmod=0 trapmod=0 gatemod=0 rdsmod=0
+model c1 asm_gan shmod=0 trapmod=0 gatemod=0 rdsmod=1
+M1 (d1 g 0 0) c0
+M2 (d2 g 0 0) c1
+
+save Vd1:p Vd2:p
+ivg sweep param=vds values=[0.05 5 10] {
+  vg dc param=vgs start=-3 stop=2 step=0.5
+}

@@ -1,0 +1,41 @@
+# Ge(x)Si(1-x)
+SiliconGermanium (x=0) = Silicon
+SiliconGermanium (x=1) = Germanium
+
+# Al(x)Ga(1-x)As
+AlGaAs (x=0) = GaAs
+AlGaAs (x=1) = AlAs
+
+# In(1-x)Al(x)As
+InAlAs (x=0) = InAs
+InAlAs (x=1) = AlAs
+
+# In(1-x)Ga(x)As
+InGaAs (x=0) = InAs
+InGaAs (x=1) = GaAs
+
+# Ga(x)In(1-x)P
+GaInP (x=0) = InP
+GaInP (x=1) = GaP
+
+# InAs(x)P(1-x)
+InAsP (x=0) = InP
+InAsP (x=1) = InAs
+
+# GaAs(x)P(1-x)
+GaAsP (x=0) = GaP
+GaAsP (x=1) = GaAs
+
+# Hg(1-x)Cd(x)Te
+HgCdTe (x=0) = HgTe
+HgCdTe (x=1) = CdTe
+
+# In(1-x)Ga(x)As(y)P(1-y)
+InGaAsP (x=0, y=0) = InP
+InGaAsP (x=1, y=0) = GaP
+InGaAsP (x=1, y=1) = GaAs
+InGaAsP (x=0, y=1) = InAs
+
+# Al(x)Ga(1-x)N  -- added; matches header of MaterialDB/AlGaN.par
+AlGaN (x=0) = GaN
+AlGaN (x=1) = AlN

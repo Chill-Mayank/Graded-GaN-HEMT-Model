@@ -1,6 +1,6 @@
 """
 fig8.py - Step 12b: Device 2 S-parameters against Fig. 8 of Nazir et al. 2025 (V_DS = 3 V, 1-110 GHz).
-Run:  GAN_DEVICE=2 python3 fig8.py      -> fig8_device2.png
+Run:  GAN_DEVICE=2 python3 fig8.py      (GAN_CG=dt: corrected C_g'', D7 -> *_cg outputs)      -> fig8_device2.png
 Same model and calibration as fig9.py (Step 11: DIBL D5, RF-device shift D6, R_G and fringing C from Fig. 9);
 nothing is refitted here. The extracted points carry no frequency, so the comparison metric is the distance in the
 complex plane from each measured point to the nearest point of a model curve (ours, and the paper's line) [CALC].
@@ -12,6 +12,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from rf_twin import RF
 from fit2_dibl import BASE, KEY
+import os
+CG = os.environ.get("GAN_CG", "printed")     # "dt": corrected C_g'' = eps/(d + t) [DEVIATION D7, 8 Dec 2026]
+SFX = "_cg" if CG == "dt" else ""
+PFILE = "params_device2_cg.json" if CG == "dt" else "params_device2_dibl.json"
 
 VG, VDS = (-3, -2, -1, 0), 3.0
 COL = {-3: "#a94b17", -2: "#14213d", -1: "#b8860b", 0: "#1d5b3a"}
@@ -20,9 +24,10 @@ IDX = {"S11": (0, 0), "S12": (0, 1), "S21": (1, 0), "S22": (1, 1)}
 L = lambda f: np.loadtxt(f, delimiter=",", skiprows=3, ndmin=2)
 cx = lambda a: a[:, 0] + 1j * a[:, 1]
 
-P = json.load(open("params_device2_dibl.json"))["fitted [CALIBRATE]"]
-RFD = json.load(open("rf_device2.json"))
-OV = {**{k: BASE[k] for k in ("VOFF", "SIGMA", "VDSREF")}, **{KEY[n]: v for n, v in P.items()},
+PJ = json.load(open(PFILE)); P = PJ["fitted [CALIBRATE]"]
+BASE.update({"VOFF": PJ["dibl [TCAD]"]["v_off_n8"], "CGFORM": CG})
+RFD = json.load(open(f"rf_device2{SFX}.json"))
+OV = {**{k: BASE[k] for k in ("VOFF", "SIGMA", "VDSREF", "CGFORM")}, **{KEY[n]: v for n, v in P.items()},
       "DVOFF": RFD["DVOFF_V"], "U0": RFD["U0_m2Vs"]}
 r = RF(2, rg=RFD["RG_ohm"], cgs=RFD["CGSFR_F"], cgd=RFD["CGDFR_F"], cds=RFD["CDSFR_F"], over=OV)
 FS = np.logspace(9, np.log10(110e9), 300)
@@ -72,5 +77,5 @@ fig.legend(h, l, frameon=False, fontsize=9, loc="lower center", ncol=4)
 fig.suptitle("Fig. 8, Device 2, V_DS = 3 V, 1-110 GHz: measured (circles), paper's model (thin), this work (dashed); "
              "not refitted (Fig. 9 calibration)", fontsize=10, y=0.99)
 plt.tight_layout(rect=(0, 0.06, 1, 0.93))
-plt.savefig("fig8_device2.png", dpi=130)
-print("saved fig8_device2.png")
+plt.savefig(f"fig8_device2{SFX}.png", dpi=130)
+print(f"saved fig8_device2{SFX}.png")

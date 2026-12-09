@@ -1,0 +1,30 @@
+{
+  "printed": {
+    "GM_rms_pct_of_peak": 2.39124435014266,
+    "GM2_rms_pct_of_peak": 11.69312043003592,
+    "GM3_rms_pct_of_peak": 19.983272833449167,
+    "fig6b_ID_mA": 0.17706925735981593,
+    "fig6b_gM_mS": 0.8626418847490964,
+    "fig7b_ID_mA": 1.4088403761683235,
+    "fig7c_th0.1_peak_mS_mm": 328.22737492706983,
+    "fig7c_th0.1_paper_peak": 320.234,
+    "fig7c_th0.3_peak_mS_mm": 356.2282832717496,
+    "fig7c_th0.3_paper_peak": 348.428,
+    "fig7c_th0.5_peak_mS_mm": 396.76349209169246,
+    "fig7c_th0.5_paper_peak": 376.879
+  },
+  "dt": {
+    "GM_rms_pct_of_peak": 2.6012213708371283,
+    "GM2_rms_pct_of_peak": 12.49117291286209,
+    "GM3_rms_pct_of_peak": 21.27421591199123,
+    "fig6b_ID_mA": 0.1766043285594376,
+    "fig6b_gM_mS": 0.9384459870163979,
+    "fig7b_ID_mA": 1.397102911941156,
+    "fig7c_th0.1_peak_mS_mm": 395.07440046829237,
+    "fig7c_th0.1_paper_peak": 320.234,
+    "fig7c_th0.3_peak_mS_mm": 410.329089175812,
+    "fig7c_th0.3_paper_peak": 348.428,
+    "fig7c_th0.5_peak_mS_mm": 439.2035983168023,
+    "fig7c_th0.5_paper_peak": 376.879
+  }
+}

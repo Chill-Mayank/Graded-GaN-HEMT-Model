@@ -2,15 +2,15 @@
 
 One folder per simulated structure, holding exactly the files whose runs give the TCAD numbers in the thesis and in the compact model. Each folder has its own run script, its own extraction script and the output to expect. Sentaurus T-2022.03-SP2, terminal flow. The run-by-run history (one change per run, with the reason) stays in `tcad_scripts/` and in the TCAD replication manual.
 
-Decisions (6 Dec 2026): all four structures get a final deck. Reruns happen only where a check is needed, plus one full rerun of everything before submission. Structure A is frozen at n4 with no fitted sheet charge, and its sheet-density gap is not reported. TCAD runs whatever the compact model needs, as in Nazir et al.
+Decisions (6 Dec 2026): all four structures get a final deck. Reruns happen only where a check is needed, plus one full rerun of everything before submission. Structure A is frozen at n5 (8 Dec; n4 until then) with no fitted sheet charge, and its sheet-density gap is not reported. TCAD runs whatever the compact model needs, as in Nazir et al.
 
 ## Status
 
 | Folder | Structure | Paper figures it supports | Model inputs | Status |
 | --- | --- | --- | --- | --- |
 | `device2/` | Device 2, Fig. 5(b): 50 nm gate, Al₀.₂₇GaN barrier on a 6 nm grade | Fig. 6(b) TCAD check; C_g″ (Sec. III) | V_OFF, DIBL, μ_LF, N_ACC | final, 6 Dec: files = runs n5, n7, n8; extraction reproduces every recorded value |
-| `device1/` | Device 1, Fig. 5(a): 0.7 µm gate on a 20 nm grade, no barrier | Figs. 6(a), 7(a) TCAD check | gate WF, χ, grade polarization, N_ACC | Stage 2. The final gate WF (6.415 eV) ran only at V_DS = 0 (n16). The 10 V runs n13–n15 used 6.2 eV and are shifted by +0.215 V [CALC]. Deck files are on the server (`GaN_Long_Channel`) |
-| `structA/` | Sec. II stack ([14]-like: grade 0 → 0.27 under an Al₀.₂₇GaN barrier) | Figs. 1(a), 2(b) | none | Stage 3: freeze run n4. One deck point to settle first: its `sdevice.par` relaxes the 40 nm GaN, not the Al₀.₀₄GaN buffer (copied from Device 1); Device 2 fixed the same point in n4/n5 |
+| `device1/` | Device 1, Fig. 5(a): 0.7 µm gate on a 20 nm grade, no barrier | Figs. 6(a), 7(a) TCAD check | gate WF, χ, grade polarization, N_ACC | final physics 9 Dec (option B): Ni gate 5.15 eV, grade relax 0.70; run n28 is the final transfer curve (rms 3.5 mA / 4.4 mS vs Fig. 6(a)); calibration in `device1_cal/`; see `device1/README.md` |
+| `structA/` | Sec. II stack ([14]-like: grade 0 → 0.27 under an Al₀.₂₇GaN barrier) | Figs. 1(a), 2(b) | none | final, 8 Dec: run n5 = n4 with the buffer relaxed (as Device 2); n_s 3.326×10¹² cm⁻² (n4 3.385, −1.8 %) |
 | `lg_study/` | Device 2 with L_G = 50–700 nm, graded and abrupt | none (extension) | none | Stage 4 |
 
 ## What the compact model takes from TCAD
@@ -37,14 +37,14 @@ Copy each folder to a new folder next to the originals on the server (for exampl
 | Folder | Runs | Wall time on our server |
 | --- | --- | --- |
 | `device2/` | mesh, n5, n8, n7 | about 4 h |
-| `device1/` | set in Stage 2 | – |
-| `structA/` | mesh, n4 (equilibrium) | minutes |
+| `device1/` | mesh, n25, n28; n16/n18/n19 rebuilt with the n28 physics | about 5.5 h |
+| `structA/` | mesh, n4, n5 (equilibrium), `svisual -b cut_sA.tcl` | minutes |
 | `lg_study/` | set in Stage 4 | – |
 
 ## Stages
 
 1. Device 2 final deck: done, 6 Dec.
-2. Device 1 final deck: the files from `GaN_Long_Channel`, gate WF 6.415 eV in every run, extraction of the four Device 1 inputs.
-3. Structure A final deck: frozen at n4; settle the relaxed-layer point first.
+2. Device 1 final deck: done, 9 Dec (option B physics, run n28; the 6.415 eV runs n17–n20 superseded).
+3. Structure A final deck: done, 8 Dec (run n5, buffer relaxed; n_s −1.8 % against n4).
 4. Gate-length set as one parametric deck.
 5. Full rerun of every folder before submission.

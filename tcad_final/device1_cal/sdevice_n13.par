@@ -1,0 +1,65 @@
+LatticeParameters
+{ 
+  * X and Y vectors define the simulation coordinate system relative to the
+  * crystal orientation system.
+    X = (0 0 -1)
+    Y = (1 0  0)
+}
+
+BarrierTunneling "SourceNLM" {
+    mt	= 0.001	 0.001	
+    g	= 1,	 1	
+}
+
+BarrierTunneling "DrainNLM"{
+    mt	= 0.001, 0.001	
+    g	= 1,	 1	
+}
+
+BarrierTunneling "GateNLM"{
+    mt	= 0.25,    1	
+    g	= 1,	1      
+}
+
+ThermionicEmission {
+	Formula= 1
+}
+
+
+* Device 1 (2026-10-09): regions "buffer" and "seed" no longer exist.
+* The 1 um GaN ("channel") is the relaxed template the graded AlGaN grows on.
+Region= "channel" {
+  Piezoelectric_polarization {
+        relax = 1
+  }
+}
+
+* ---- 2026-10-13 mobility calibration [CALIBRATE to Hall mu = 910 cm2/Vs, ref. 11] ----
+* Before: n-weighted electron mobility in the access region = 1312 cm2/Vs.
+* All electron mumax scaled by 910/1312 = 0.694; hole values unchanged.
+Material = "GaN" {
+  ConstantMobility {
+    mumax = 1.041e+03, 1.5000e+02
+    Exponent = 1, 2.1
+  }
+}
+Material = "AlGaN" {
+  ConstantMobility {
+    Xmax(0) = 0.0
+    Xmax(1) = 1.0
+    mumax(0) = 1.041e+03, 1.5000e+02
+    mumax(1) = 2.082e+02, 1.4000e+01
+    Exponent = 1, 2.1
+  }
+}
+
+* n13 2026-10-15: substrate stand-in (region "substrate") gets SiC thermal conductivity
+* kappa = 3.7 W/(cm K) [ASSUME: SiC near 300 K, literature value, cite later]; no T dependence [DEVIATION]
+Region = "substrate" {
+  Kappa {
+    Formula = 0
+    kappa   = 3.7
+    kappa_b = 0
+    kappa_c = 0
+  }
+}

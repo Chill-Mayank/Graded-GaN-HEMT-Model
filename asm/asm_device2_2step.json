@@ -1,0 +1,38 @@
+{
+  "source": "fit_asm_d2_2step.py: two-step ASM-HEMT flow, step 1 on TCAD n8 at 0.05 V, step 2 on Fig. 6(b)",
+  "fixed": {
+    "l": 5e-08,
+    "w": 3.75e-05,
+    "nf": 2,
+    "lsg": 6e-07,
+    "ldg": 6e-07,
+    "tbar": 1.455e-08,
+    "epsilon": 8.411478422160001e-11,
+    "ns0accs": 3.6e+16,
+    "ns0accd": 3.6e+16,
+    "u0accs": 0.138,
+    "u0accd": 0.138,
+    "eta0": 0.10893858975607723,
+    "vdscale": 5.0,
+    "rdsmod": 1
+  },
+  "step1 [CALIBRATE to TCAD]": {
+    "voff": -0.6508269666073176,
+    "nfactor": 0.4444825028233943,
+    "u0": 0.2499999988902193
+  },
+  "step2 [CALIBRATE to P]": {
+    "cdscd": 0.07341485110667725,
+    "vsat": 137724.90817371907,
+    "thesat": 1.000000000606372,
+    "delta": 9.999999999755314,
+    "vsataccs": 249999.99999999988,
+    "mexpaccs": 1.3620026164409074,
+    "rsc": 2.0000000013192404e-05
+  },
+  "rms": {
+    "fig6b_ID_mA": 0.25264564454069627,
+    "fig6b_gM_mS": 0.9423910530633647,
+    "fig7b_ID_mA_labels_from_fig6b": 1.2109669088841453
+  }
+}

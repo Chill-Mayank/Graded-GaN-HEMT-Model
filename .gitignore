@@ -4,3 +4,4 @@ __pycache__/
 *.zip
 *.log
 .ipynb_checkpoints/
+paper_data/fig6b_6c_7b_extraction_check.png

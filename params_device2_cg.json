@@ -1,0 +1,24 @@
+{
+  "source": "fit2_cg.py: Device 2, C_g'' = eps/(d + t) [DEVIATION D7]",
+  "fitted [CALIBRATE]": {
+    "u0": 0.08721640920373908,
+    "vsat0": 87525.19222053212,
+    "th2": 0.9262072420833877,
+    "delta": 8.2965,
+    "beta": 19.999999998,
+    "gamma": 0.39750380143109565
+  },
+  "dibl [TCAD]": {
+    "v_off_n8": -0.6290205697292884,
+    "sigma": 0.07676767676767676,
+    "vds_ref": 0.05
+  },
+  "cgform": "dt",
+  "u_cm2_per_V": 3500021260102.837,
+  "rms": {
+    "fig6b_ID_mA": 0.1766043285594376,
+    "fig6b_gM_mS": 0.9384459870163979,
+    "fig7b_ID_mA_labels_from_fig6b": 1.397102911941156
+  },
+  "note": "delta is not identifiable on Fig. 6(b): the cost changes by < 0.4 % for delta = 1 ... 8.3; the solution started from the printed-form fit (delta 7.37) is kept"
+}

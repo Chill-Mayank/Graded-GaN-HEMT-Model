@@ -17,6 +17,12 @@ from va_twin import Twin, card
 
 SIGMA, VOFF_N8, VREF = 0.38 / 4.95, -0.63, 0.05
 BASE = {**card(2), "VOFF": VOFF_N8, "SIGMA": SIGMA, "VDSREF": VREF}
+# GAN_CG=dt [DEVIATION D7, 8 Dec 2026]: importers get the corrected C_g'' = eps/(d + t) and its V_OFF,n8 (fit2_cg.py)
+CG = os.environ.get("GAN_CG", "printed")
+PARAMS = "params_device2_cg.json" if CG == "dt" else "params_device2_dibl.json"
+if CG == "dt":
+    _j = json.load(open(PARAMS))
+    BASE.update({"VOFF": _j["dibl [TCAD]"]["v_off_n8"], "CGFORM": "dt"})
 KEY = {"u0": "U0", "vsat0": "VSAT0", "th2": "TH2", "delta": "DELTA", "beta": "BETA", "gamma": "GAMMA"}
 
 
@@ -51,6 +57,7 @@ def rms_out(p, col):
 
 
 if __name__ == "__main__":
+    assert CG == "printed", "fit2_dibl.py fits the printed form; for D7 run fit2_cg.py"
     p0 = list(json.load(open("params_device2.json"))["fitted [CALIBRATE]"].values())
     print(f"start (Step 8c values, DIBL on): rms I_D = {rms(p0)[0]:.2f} mA, G_M = {rms(p0)[1]:.2f} mS")
     t0 = time.time()

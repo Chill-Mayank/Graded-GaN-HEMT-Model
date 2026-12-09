@@ -1,0 +1,29 @@
+// dc_device2_cg.scs - Device 2 with C_g'' = eps/(db + tg) [DEVIATION D7] and DIBL [D5]
+// written by va_cg.py on 2026-12-08 from params_device2_cg.json; do not edit by hand
+simulator lang=spectre
+global 0
+ahdl_include "graded_hemt.va"
+parameters vgs=0 vds=5.0
+VG (g 0) vsource dc=vgs
+VD (d 0) vsource dc=vds
+DUT (d g 0) graded_hemt \
+    w=7.5e-05 l=5e-08 epsr=9.5 db=9e-09 tg=6e-09 meff=0.217 tdev=300 voff=-0.629020569729288 \
+    gam=0.397503801431096 mulf=0.138 mua=0 mub=0 thsat=0 vsat0=87525.1922205321 th1=0.3 \
+    th2=0.926207242083388 nmax=5e+16 delta=8.2965 lsg=6e-07 lgd=6e-07 nacc=3.6e+16 \
+    u0=0.0872164092037391 vsatacc=180000 beta=19.999999998 \
+    cgform=1 sigma=0.0767676767676768 vdsref=0.05
+save VD:p
+transfer dc param=vgs start=-3.0 stop=1.0 step=0.01
+set_lo alter param=vds value=0.05
+transfer_lo dc param=vgs start=-3.0 stop=1.0 step=0.01
+set_hi alter param=vds value=5.0
+set_k0 alter param=vgs value=-1.0
+out_k0 dc param=vds start=0.0 stop=7.0 step=0.05
+set_k1 alter param=vgs value=-0.5
+out_k1 dc param=vds start=0.0 stop=7.0 step=0.05
+set_k2 alter param=vgs value=0.0
+out_k2 dc param=vds start=0.0 stop=7.0 step=0.05
+set_k3 alter param=vgs value=0.5
+out_k3 dc param=vds start=0.0 stop=7.0 step=0.05
+set_k4 alter param=vgs value=1.0
+out_k4 dc param=vds start=0.0 stop=7.0 step=0.05

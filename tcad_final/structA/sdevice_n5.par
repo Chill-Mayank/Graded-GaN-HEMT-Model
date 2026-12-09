@@ -1,0 +1,51 @@
+LatticeParameters
+{ 
+  * X and Y vectors define the simulation coordinate system relative to the
+  * crystal orientation system.
+    X = (0 0 -1)
+    Y = (1 0  0)
+}
+
+BarrierTunneling "SourceNLM" {
+    mt	= 0.001	 0.001	
+    g	= 1,	 1	
+}
+
+BarrierTunneling "DrainNLM"{
+    mt	= 0.001, 0.001	
+    g	= 1,	 1	
+}
+
+BarrierTunneling "GateNLM"{
+    mt	= 0.25,    1	
+    g	= 1,	1      
+}
+
+ThermionicEmission {
+	Formula= 1
+}
+
+* n5 (Structure A, 8 Dec 2026): same strain reference as Device 2 run n5 (Structure A has the same stack:
+* 0.8 um Al0.04GaN buffer under 40 nm GaN [R14]). The relaxed layer is the buffer [Ambacher et al., JAP 85, 3222, 1999];
+* every layer grown on it is strained to its lattice, a0 = a(Al0.04GaN) = 3.189 - 0.04*(3.189 - 3.112) = 3.1859 A
+* [CALC, Vegard; a(0), a(1) from AlGaN.par]. sdevice.par (run n4) had relaxed the 40 nm GaN instead (copied from Device 1).
+Region= "buffer" {
+  Piezoelectric_polarization {
+        relax = 1
+  }
+}
+Region= "channel" {
+  Piezoelectric_polarization {
+        a0 = 3.1859
+  }
+}
+Region= "graded" {
+  Piezoelectric_polarization {
+        a0 = 3.1859
+  }
+}
+Region= "barrier" {
+  Piezoelectric_polarization {
+        a0 = 3.1859
+  }
+}
