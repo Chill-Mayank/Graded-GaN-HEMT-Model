@@ -98,3 +98,12 @@ n17-n20 above are superseded; n18/n19 (output curves) and n16 are rebuilt with t
 
 Compact model (no refit): V_OFF = -1.26 V is unchanged by construction (the relaxation was set to give the old gate charge);
 N_ACC stays 1.13e13 cm^-2, now labelled as the Hall value [R11] rather than TCAD.
+
+## 10 Dec 2026: n30 (gate sweep with the final physics) and the ASM-HEMT barrier thickness
+
+`n30_full.cmd` = n16 with the n28 physics (Ni gate 5.15 eV, `sdevice_n25.par`); n31/n32 = n18/n19 likewise (output curves,
+Fig. 7(a) check; running 10 Dec). `run_b.sh` checks the server load before starting.
+Charge slope under the gate, IntegrWindow eDensity over the gate (x -1.12..-1.02 um, y 1.1..1.6 um), V_GS 0 -> +1 V, V_DS = 0:
+n16 (superseded deck) 3.282e12 cm^-2/V -> **n30 3.781e12 cm^-2/V (+15 %)**; n_s(0 V) 3.17e12 -> 3.15e12 (unchanged, as calibrated).
+ASM-HEMT TBAR (eps_r 9.5) 16.0 -> **13.89 nm**; `asm/fit_asm_d1.py` refitted: rms 1.87 mA / 3.48 mS / 2.89 mA (was 1.95 / 3.60 / 2.99).
+The graded-channel model's C_g'' = eps/t = 2.63e12 cm^-2/V (sheet at the grade bottom, as in [P]) is unchanged.
