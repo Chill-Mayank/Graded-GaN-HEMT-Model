@@ -46,3 +46,12 @@ node gcon/build_paper.js gcon GCON2027_draft_v7.docx
 
 The refit no longer moves either model, so `fig5_derivfit.png` is not in the paper (one sentence instead); the
 Device 1 figure is now Fig. 5. Processed g_m3 vs H = 0.18 ... 0.26 V: graded 33.8 ... 18.7 %, ASM 25.1 ... 17.1 %.
+
+## v8 (11 Dec 2026): robustness of the conclusions
+The measured curves are vector-extracted (exact plotted positions), so the test is the fit choices: G_M weight 1 / 2 / 4
+per mS, bounds the fits hit opened, starts x0.7 / x1.4. `robust_d2.py` -> data/robust_d2.json, `robust_d1.py` -> data/robust_d1.json.
+- Device 2: graded I_D 0.15-0.20 mA, G_M 0.94 mS, g_m3 (processed) 24.4-24.5 % in all; ASM 19.3-19.5 % within its physical
+  bounds (at vsat, vsataccs, rsc); opened to unphysical 5e5 m/s / 2e-6 Ohm m: 0.111 mA, 0.501 mS, 14.5 %. Ranking
+  published 12.6 < ASM < graded holds in every variant.
+- Device 1: graded at no bound, g_m peak 0.22-0.24 V, GVS80 2.62-2.79 V (measured 0.30 V, 2.89 V); ASM peak 0.80-1.34 V,
+  errors 2.6-4.5x graded. Paper's "three to four times" corrected to "2.8 to 3.9 times" (output curves 2.8x in the paper fit).
