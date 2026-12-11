@@ -1,0 +1,56 @@
+{
+  "H_proc_V": 0.22,
+  "rows": {
+    "published [P]": {
+      "gm2_pct": 7.992573188907127,
+      "gm3_processed_pct": 12.5955216595956
+    },
+    "graded (DC fit, params_device2_cg.json)": {
+      "gm2_pct": 13.395360004657661,
+      "gm3_processed_pct": 24.42153996696627,
+      "gm3_exact_pct": 78.09016482397749
+    },
+    "ASM one-step": {
+      "gm2_pct": 10.688748330570986,
+      "gm3_processed_pct": 19.342606796097787,
+      "gm3_exact_pct": 54.66427481844388
+    },
+    "ASM two-step": {
+      "gm2_pct": 12.622433694815964,
+      "gm3_processed_pct": 22.723012750518084,
+      "gm3_exact_pct": 71.34833765508148
+    },
+    "graded, derivative refit": {
+      "gm2_pct": 13.325017529775835,
+      "gm3_processed_pct": 24.303566907282278,
+      "gm3_exact_pct": 77.11744257966629
+    },
+    "ASM, derivative refit": {
+      "gm2_pct": 10.463999429473745,
+      "gm3_processed_pct": 18.965233415981242,
+      "gm3_exact_pct": 52.71980128212017
+    }
+  },
+  "gm3_processed_vs_H": {
+    "0.18": {
+      "graded": 33.8,
+      "ASM one-step": 25.1
+    },
+    "0.20": {
+      "graded": 28.7,
+      "ASM one-step": 21.9
+    },
+    "0.22": {
+      "graded": 24.4,
+      "ASM one-step": 19.3
+    },
+    "0.24": {
+      "graded": 21.0,
+      "ASM one-step": 17.7
+    },
+    "0.26": {
+      "graded": 18.7,
+      "ASM one-step": 17.1
+    }
+  }
+}

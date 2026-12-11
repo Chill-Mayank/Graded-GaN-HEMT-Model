@@ -107,3 +107,55 @@ Charge slope under the gate, IntegrWindow eDensity over the gate (x -1.12..-1.02
 n16 (superseded deck) 3.282e12 cm^-2/V -> **n30 3.781e12 cm^-2/V (+15 %)**; n_s(0 V) 3.17e12 -> 3.15e12 (unchanged, as calibrated).
 ASM-HEMT TBAR (eps_r 9.5) 16.0 -> **13.89 nm**; `asm/fit_asm_d1.py` refitted: rms 1.87 mA / 3.48 mS / 2.89 mA (was 1.95 / 3.60 / 2.99).
 The graded-channel model's C_g'' = eps/t = 2.63e12 cm^-2/V (sheet at the grade bottom, as in [P]) is unchanged.
+
+## 11 Dec 2026: n31/n32 output curves, gate forward conduction, n33
+
+| I_D (mA) at V_DS | 0.5 | 1 | 2 | 4 | 6 | 10 V | slope 6-10 V | T_max 10 V |
+|---|---|---|---|---|---|---|---|---|
+| V_GS = 0: measured [P, Fig. 7(a)] | 14.9 | 27.3 | 38.2 | 39.6 | 39.6 | 40.5 | 0.22 mA/V | – |
+| n31 (option B) | 10.9 | 20.6 | 30.8 | 34.0 | 35.2 | 36.0 | 0.21 | 328 K |
+| V_GS = +3 V: measured [P] | 18.8 | 36.6 | 71.9 | 127.5 | 153.6 | 151.0 | −0.83 | – |
+| n32 (option B) | −30.8 | −13.9 | 19.9 | 75.8 | 118.2 | 161.9 | +11.0 | 366 K |
+
+n31: right shape, ~11 % low as in the n28 transfer; the larger shortfall at low V_DS is access resistance (TCAD access n_s
+6.7e12 vs Hall 11e12 [R11], documented above). n32: the gate forward-conducts. I_G 199 mA at V_DS = 0, falling to 1.4 mA at
+10 V; inner gate voltage 2.99-3.00 V (R_G plays no part); -I_S 152-163 mA nearly flat, I_D = -I_S - I_G. The barrier with the
+Ni work function is ~1.87 eV [CALC: 5.15 - chi_top 3.285 eV], below the 3 V forward bias; the measured device passes
+I_D = 0.5 mA at V_GS = +3 V, V_DS = 0, so its gate leaks at most a few mA (the blocking mechanism is not given in [R11]).
+n28 (I_G 0 up to 2.5 V, 2.2 mA at 3 V, V_DS = 10 V) and n30 (V_GS <= 1 V) are unaffected.
+
+`n33_full.cmd` = n32 with one change: gate eRecVelocity = hRecVelocity = 1e2 cm/s [CALIBRATE] (thermionic default ~1e6-1e7
+cm/s). Estimate [CALC]: J ~ q v n_interface ~ 1.6e-19 x 1e2 x 1e19 = 160 A/cm^2 over 0.7 um x 150 um ~ 0.2 mA, below the
+measured bound. Work function kept, so electrostatics and the n_s calibration are unchanged. Generated on the server from
+n32 by `mk_n33.py` (md5 checked); started 11 Dec 2026 10:36, keyword echoed in the .out.
+
+n33 result: no effect (I_G 199.16 mA at V_GS 3 V, V_DS 0; I_D 161.89 mA at 10 V, identical to n32). The forward gate current
+flowed through the nonlocal gate tunnelling model (`eBarrierTunneling "GateNLM"`, from the Synopsys example), which the
+thermionic recombination velocity does not control.
+
+`n34_full.cmd` = n33 with one change: `eBarrierTunneling "GateNLM"` removed [CALIBRATE] (source/drain tunnelling, the ohmic
+emulation, kept; the NonLocal mesh and the par-file section stay, unused). Started 11 Dec 2026 20:14.
+| V_GS = +3 V, I_D (mA) at V_DS | 0 | 0.5 | 1 | 2 | 4 | 6 | 8 V |
+|---|---|---|---|---|---|---|---|
+| measured [P, Fig. 7(a)] | 0.5 | 18.8 | 36.6 | 71.9 | 127.5 | 153.6 | 152.3 |
+| n32 (gate tunnelling on) | −47.3 | −30.8 | −13.9 | 19.9 | 75.8 | 118.2 | 147.0 |
+| n34 (off) | −2.5 | 12.2 | 26.5 | 52.4 | 95.7 | 127.8 | 149.9 |
+| n34 I_G | 12.4 | 10.9 | 9.4 | 6.7 | 2.2 | 0.08 | 0.00 |
+Gate current down 16x (199 -> 12.4 mA at V_DS = 0; zero above 6 V). The remaining shortfall below ~6 V (-35 % at 0.5 V,
+-17 % at 6 V, with I_G added back still about -20 %) is the soft knee from the higher access resistance, the same as n31 at
+V_GS = 0 (-27 % at 0.5 V): TCAD access n_s 6.7e12 vs Hall 11e12 [R11]. Raising the access charge was tried (n26/n27 donor
+levels, n29 Hall donors) and cost the transfer fit (n29 rms 13.2 mA / 9.95 mS vs n28 3.5 / 4.4), so it is documented, not
+tuned. n28/n30 unaffected (n28 I_G 0.0 mA for V_GS -1 ... +2.5 V).
+n34 near the end of the ramp (22:06, not yet "finished"): I_D 161.7 mA at the last point (~10 V; measured 151.0, +7 %),
+slope 6-10 V +9.17 mA/V (measured -0.83; n31 at V_GS 0: 0.21 vs 0.22), T_max 363 K, |I_G| max 12.4 mA (at V_DS = 0).
+n31 |I_G| max 0.000 mA: its V_GS = 0 curve is free of gate leakage even with gate tunnelling on. At +3 V the TCAD curve
+saturates late (V_DS,sat > 8 V vs ~6 V measured) and shows no droop: the higher access resistance moves the knee out, and
+the measured droop (self-heating and/or trapping in the real device) is not reproduced.
+Final Fig. 7(a) TCAD check: n31 (V_GS = 0) and n34 (V_GS = +3 V).
+
+### Fig. 7(a) check, final (`fig7a_check.py`, n31/n34 .plt copied to the Mac 11 Dec 22:10; output fig7a_check.png/.json, fig7a_tcad.csv)
+n34 finished: I_D(10 V) 162.6 mA (meas 151.0), slope 6-10 V +8.82 mA/V (meas -0.83), T_max 366 K. At V_GS = 0 the TCAD knee sits
+where measured (~1.8 V); at +3 V it does not appear before 10 V (measured ~5.5 V). Probable cause [ASSUME, not checked with a
+velocity cut]: the access region nears its own saturation current, q n_s v_sat ~ 1.6e-19 x 6.7e12 x 1.5e7 = 16 A/cm = 1.6 A/mm
+with the TCAD access n_s, against ~1.1 A/mm drawn at +3 V; with the Hall 11e12 the limit would be ~2.6 A/mm. That is the same
+access-charge limitation, in its current-limiting form at high drive.

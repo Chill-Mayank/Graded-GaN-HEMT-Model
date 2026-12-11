@@ -58,13 +58,14 @@ ax.set_xlabel(r"$V_{DS}$ (V)"); ax.set_ylabel(r"$I_D$ (mA)"); ax.set_xlim(0, 7);
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=2.2, columnspacing=1.0)
 fig.savefig("gcon/fig2_output.png"); plt.close(fig)
 
-# Fig. 3: g_m, g_m2, g_m3 at V_DS = 5 V
+# Fig. 3: g_m, g_m2, g_m3 at V_DS = 5 V; model g_m3 processed like the measured G_M3 of [1] (+-0.22 V)
 fig, axs = plt.subplots(3, 1, figsize=(3.5, 4.4), sharex=True)
 for a, nm, j, unit in zip(axs, ("GM", "GM2", "GM3"), (2, 3, 4),
                           (r"$g_m$ (S/mm)", r"$g_{m2}$ (S/mm/V)", r"$g_{m3}$ (S/mm/V$^2$)")):
     m, p = L(f"fig6c_measured_{nm}"), L(f"fig6c_paper_model_{nm}")
     a.plot(m[:, 0], m[:, 1], **ST["meas"]); a.plot(p[:, 0], p[:, 1], **ST["paper"])
-    a.plot(T[:, 0], T[:, j], **ST["ours"]); a.plot(T[:, 0], T[:, j + 4], **ST["asm"])
+    jo, ja = (9, 10) if nm == "GM3" else (j, j + 4)          # g_m3: processed like the data of [1] (gm3proc.py)
+    a.plot(T[:, 0], T[:, jo], **ST["ours"]); a.plot(T[:, 0], T[:, ja], **ST["asm"])
     a.set_ylabel(unit); a.set_xlim(-1.6, 1.0); a.axhline(0, color="0.8", lw=0.5, zorder=0)
 axs[0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=2.2, columnspacing=1.0)
 axs[-1].set_xlabel(r"$V_{GS}$ (V)")

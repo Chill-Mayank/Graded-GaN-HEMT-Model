@@ -21,3 +21,28 @@ To check before submission: author order and e-mails; reference details of [5], 
 | `d1_curves.py` | `data/d1_transfer.csv`, `data/d1_output.csv` | Device 1 curves: graded (params_device1.json) and both ASM cards |
 | `plot_gcon.py` | `fig1 ... fig6 png` | numbered as in the paper |
 | `build_paper.js` | `GCON2027_draft_v3.docx` | `node gcon/build_paper.js gcon GCON2027_draft_v3.docx` |
+
+## v7 (11 Dec 2026): g_m3 compared like for like
+The measured G_M3 of Fig. 6(c) [P] is a central difference of the measured G_M2 over ±0.22 V (rms 0.054 S/mm/V²;
+exact derivative 0.370), like the paper's model curve (±0.23 V, printed-paper item 14). Model g_m3 is now processed
+the same way everywhere. Run from the repo root (D7 gate capacitance):
+```
+export GAN_DEVICE=2 GAN_CG=dt
+python3 gcon/fit_deriv.py        # data/deriv_fits.json   (refit target: processed g_m3; supersedes 9 Dec)
+python3 gcon/gcon_curves.py      # data/transfer_models.csv, adds GM3p_ours, GM3p_asm
+python3 gcon/deriv_curves.py     # data/deriv_models.csv, GM3 columns processed
+python3 gcon/gm3_table.py        # data/gm3_table.json: Table III g_m2 / g_m3 rows and the ±H sensitivity
+python3 gcon/plot_gcon.py        # fig4_linearity.png g_m3 panel processed
+node gcon/build_paper.js gcon GCON2027_draft_v7.docx
+```
+| Device 2, % of measured peak | g_m2 | g_m3 processed | g_m3 exact |
+|---|---|---|---|
+| published [P] | 8.0 | 12.6 | – |
+| graded, D7, DC fit | 13.4 | 24.4 | 78.1 |
+| ASM one-step | 10.7 | 19.3 | 54.7 |
+| ASM two-step | 12.6 | 22.7 | 71.3 |
+| graded, derivative refit | 13.3 | 24.3 | 77.1 |
+| ASM, derivative refit | 10.5 | 19.0 | 52.7 |
+
+The refit no longer moves either model, so `fig5_derivfit.png` is not in the paper (one sentence instead); the
+Device 1 figure is now Fig. 5. Processed g_m3 vs H = 0.18 ... 0.26 V: graded 33.8 ... 18.7 %, ASM 25.1 ... 17.1 %.
