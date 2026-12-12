@@ -55,3 +55,15 @@ per mS, bounds the fits hit opened, starts x0.7 / x1.4. `robust_d2.py` -> data/r
   published 12.6 < ASM < graded holds in every variant.
 - Device 1: graded at no bound, g_m peak 0.22-0.24 V, GVS80 2.62-2.79 V (measured 0.30 V, 2.89 V); ASM peak 0.80-1.34 V,
   errors 2.6-4.5x graded. Paper's "three to four times" corrected to "2.8 to 3.9 times" (output curves 2.8x in the paper fit).
+
+## v9 (12 Dec 2026): freeze check
+`freeze_check.py` recomputes 46 numbers of Tables I, III, IV and the charge section from the committed cards and data, with
+each fit's own rms definition (D2 2-step rms stored in its json; D1 in its own process), and compares them with the printed
+values -> data/freeze_check.json. All data generators (gcon_curves, charge_curves, deriv_curves, gm3_table, d1_curves) were
+rerun from a fresh clone of main 317b432 and reproduce the committed files byte for byte. Corrected in v9 (v8 value -> v9):
+- ASM-HEMT 1-step GVS80, Table III and Sec. V: 1.37 -> 1.38 V (stale from an earlier run)
+- ON-state charge at 0 V, both ASM cards: "24 %" -> "24-26 %" (1-step 25.8 %, 2-step 23.7 %)
+- subthreshold slope: "about 1.4 (135 against 94 mV/dec)" -> "about 1.5 (135 against 88 mV/dec between -1.3 and -1.1 V)";
+  94 was TCAD at -1.0 ... -0.9 V, a different interval from the ASM value
+- Spectre agreement, abstract: "within 0.05 %" -> "within 0.1 %" (default card with access R: 1e-3; D1 card 5.3e-4);
+  Sec. III now also cites the Device 1 card (6e-4 at 240 points, knees).
