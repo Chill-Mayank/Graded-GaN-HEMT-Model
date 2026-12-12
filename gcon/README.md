@@ -67,3 +67,15 @@ rerun from a fresh clone of main 317b432 and reproduce the committed files byte 
   94 was TCAD at -1.0 ... -0.9 V, a different interval from the ASM value
 - Spectre agreement, abstract: "within 0.05 %" -> "within 0.1 %" (default card with access R: 1e-3; D1 card 5.3e-4);
   Sec. III now also cites the Device 1 card (6e-4 at 240 points, knees).
+
+## v10 (12 Dec 2026): audit of the text-only numbers
+- Unbounded ASM-HEMT sentence reproduced by `asm/fit_asm_d2_unbounded.py` (-> asm/asm_device2_unbounded.json): with U0 <= 3000
+  cm^2/Vs, VSAT <= 6e5 m/s, RSC >= 0.002 Ohm mm it gives 0.075 mA / 0.421 mS, U0 and VSAT at those limits; with wider limits
+  it goes further (5000 cm^2/Vs, 1e6 m/s, 0.073 mA / 0.329 mS). Text now says the parameters run to whatever limits are set.
+- Measured g_m2 is a plain derivative of measured g_m (rms 0.053 S/mm/V flat for +-0.01 ... +-0.11 V, the 0.1 V data step),
+  not smoothed like g_m3; the published model g_m2 is a +-0.05 V difference. If the models' g_m2 is taken over +-0.1 V,
+  g_m2 errors 13.4 -> 11.1 % and 10.7 -> 9.6 %, g_m3 24.4 -> 21.0 % and 19.3 -> 17.8 %: one sentence added to Sec. VI.
+- Measured g_m2 peak 0.88 S/mm/V (text said "about 0.85"); models 1.19 / 1.01. beta: "ends at its bound, and widening it
+  changes no result" (robust_d2.py). Acknowledgment now names the sections and level of AI use (IEEE requirement).
+- Checked and unchanged: 872 / 0.88e5 / 631 / 0.75e5; V_OFF -0.629 -> -1.009 V; turn-on -1.464 vs -1.457 V; free fit
+  3.32e12; D1 free TBAR 15.6 nm; Table II two-step values; 2500 / 1380 = 1.8.
