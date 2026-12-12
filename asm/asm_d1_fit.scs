@@ -1,0 +1,33 @@
+simulator lang=spectre
+global 0
+// asm_d1_fit.scs - fitted ASM-HEMT Device 1 card (asm/asm_device1.json), written by check_asm_d1_spectre.py
+parameters vgs=0 vds=10
+Vg (g 0) vsource dc=vgs
+Vd (d 0) vsource dc=vds
+model d1asm asm_gan shmod=0 trapmod=0 gatemod=0 \
+  lsg=5e-07 ldg=3.5e-06 epsilon=8.41147842216e-11 tbar=1.38852998946e-08 \
+  u0=0.091 ns0accs=1.13e+17 ns0accd=1.13e+17 u0accs=0.091 \
+  u0accd=0.091 rdsmod=1 voff=-1.4802699905 vsat=250000 \
+  thesat=1.3057061521 nfactor=5.08621901234e-14 delta=9.99999968368 vsataccs=65053.9295018 \
+  mexpaccs=1.91392782951 rsc=0.000388924891221 mexpaccd=1.91392782951 rdc=0.000388924891221
+M1 (d g 0 0) d1asm l=7e-07 w=0.00015 nf=1
+save Vd:p
+transfer dc param=vgs start=-2 stop=3 step=0.1
+set_k0 alter param=vgs value=-1.0
+out_k0 dc param=vds start=0 stop=10 step=0.5
+set_k1 alter param=vgs value=-0.5
+out_k1 dc param=vds start=0 stop=10 step=0.5
+set_k2 alter param=vgs value=0.0
+out_k2 dc param=vds start=0 stop=10 step=0.5
+set_k3 alter param=vgs value=0.5
+out_k3 dc param=vds start=0 stop=10 step=0.5
+set_k4 alter param=vgs value=1.0
+out_k4 dc param=vds start=0 stop=10 step=0.5
+set_k5 alter param=vgs value=1.5
+out_k5 dc param=vds start=0 stop=10 step=0.5
+set_k6 alter param=vgs value=2.0
+out_k6 dc param=vds start=0 stop=10 step=0.5
+set_k7 alter param=vgs value=2.5
+out_k7 dc param=vds start=0 stop=10 step=0.5
+set_k8 alter param=vgs value=3.0
+out_k8 dc param=vds start=0 stop=10 step=0.5
