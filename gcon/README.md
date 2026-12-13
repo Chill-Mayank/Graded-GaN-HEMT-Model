@@ -79,3 +79,8 @@ rerun from a fresh clone of main 317b432 and reproduce the committed files byte 
   changes no result" (robust_d2.py). Acknowledgment now names the sections and level of AI use (IEEE requirement).
 - Checked and unchanged: 872 / 0.88e5 / 631 / 0.75e5; V_OFF -0.629 -> -1.009 V; turn-on -1.464 vs -1.457 V; free fit
   3.32e12; D1 free TBAR 15.6 nm; Table II two-step values; 2500 / 1380 = 1.8.
+
+## v11 (12 Dec 2026): the graded model in Spectre
+Sec. III, the abstract (trimmed from 292 to under 250 words, same claims) and the conclusion now state that the graded-channel model also runs in Cadence Spectre as Verilog-A
+(`va/graded_hemt.va`, `cgform=1`): `va_cg.py check` on the fitted Device 2 card (va/dc_device2_cg.raw), rerun 12 Dec,
+transfer at 5 V 1e-5 %, at 0.05 V 0.013 %, output curves 0.076 % (knees only); PASS by Step 10a.
