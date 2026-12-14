@@ -84,3 +84,14 @@ rerun from a fresh clone of main 317b432 and reproduce the committed files byte 
 Sec. III, the abstract (trimmed from 292 to under 250 words, same claims) and the conclusion now state that the graded-channel model also runs in Cadence Spectre as Verilog-A
 (`va/graded_hemt.va`, `cgform=1`): `va_cg.py check` on the fitted Device 2 card (va/dc_device2_cg.raw), rerun 12 Dec,
 transfer at 5 V 1e-5 %, at 0.05 V 0.013 %, output curves 0.076 % (knees only); PASS by Step 10a.
+
+## v12 (14 Dec 2026): language and structure rewrite
+- New title: "Assessment of the ASM-HEMT Compact Model for Polarization-Graded GaN HEMTs: Gate Charge, Extraction, and Linearity".
+- Text rewritten in IEEE Transactions style (abstract 247 words, organization paragraph, Sec. III-C on Spectre verification,
+  V_tv and V_g0 defined under Eq. (2), Eq. (2) written with a square root). No result changed.
+- IEEE ordering fixed: references and tables now numbered in order of first citation (corrections table is now Table II;
+  ASM parameters III; Device 2 errors IV; Device 1 errors V). build_paper.js numbers citations itself ([@key]).
+- Four references added and checked: Khandelwal TED 2019 (ASM GaN Part 1), Radhakrishna TED 2019 (MVSG), Jazaeri TED 2019
+  (EPFL), Papamichail APL 2023 (graded-channel linearity); Spectre cited as software.
+- Number check: the set of numbers in the body text of v12 equals that of v11 (pandoc + regex, references excluded).
+  Wording change with a number: "lowers the errors by a third" -> "by about 30 %" (Table V: errors fall to 71 %).
