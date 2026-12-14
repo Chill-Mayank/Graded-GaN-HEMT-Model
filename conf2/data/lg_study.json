@@ -1,0 +1,162 @@
+{
+ "protocol": "lg_study.py - gate-length study, Device 2 (second conference paper, Sec. V). 13 Dec 2026.\n\nQuestion: with every parameter fitted at L_G = 50 nm kept, does the compact model predict how the device changes with gate\nlength? Reference: our Sentaurus TCAD of Device 2 at L_G = 50, 100 and 200 nm, the frozen deck with only L_G changed\n(tcad_final/device2/sde_dvs.cmd, md5 2c7b1cbe...; L_G decks ba8f8d4c... / 2a8800d4..., made by mk_lg.py, 13 Dec 2026).\n\nProtocol, the same at every length as at 50 nm (TCAD inputs, nothing fitted):\n  V_th(0.05 V), V_th(5 V): ELR on the TCAD gate sweeps (tcad_final/device2/d2_extract.py: elr, minus V_DS/2 at 0.05 V)\n  V_OFF(L)  = V_OFF(50 nm) + [V_th,lin(L) - V_th,lin(50 nm)]      V_OFF(50 nm) = -0.6295 V [TCAD n8, d2_numbers.json]\n  SIGMA(L)  = -[V_th,sat(L) - V_th,lin(L)] / (5 - 0.05 V)            (DIBL, as device2.py / fit2_dibl.py)\n  model     = fit2_dibl twin with params_device2_cg.json (corrected C_g'', GCON D7), L = L_G, VOFF, SIGMA as above\nA second variant, \"only L\", changes L alone and keeps V_OFF and SIGMA at their 50-nm values: the model's own scaling.\nCaveat: an ELR threshold shift between 0.05 and 5 V also holds series-resistance and velocity-saturation effects, so at long\ngates \"DIBL\" by this definition can shrink or change sign for reasons other than barrier lowering; it is kept because the\n50-nm parameters were fitted with it (fit2_dibl.py, D5). The V_GS at 1 mA/mm is reported as a constant-current check.\nScores at V_DS = 0.05 and 5 V over V_GS = -1.5 ... +1.0 V (the range of the measured fit): rms I_D (mA/mm), rms as % of the\nTCAD maximum, g_m peak (mS/mm) and its V_GS.",
+ "voff_50nm_V": -0.6295,
+ "rows": {
+  "50": {
+   "dV1mA_V": -0.6047601144956782,
+   "vth_lin_V": -0.8421594902374813,
+   "vth_sat_V": -1.2222292212726527,
+   "dibl_V": -0.3800697310351714,
+   "sigma": 0.07678176384548917,
+   "v1mA_lin_V": -0.859229477105524,
+   "v1mA_sat_V": -1.4639895916012022,
+   "voff_model_V": -0.6295,
+   "onlyL_rms_lin_mA_per_mm": 9.580550952730412,
+   "onlyL_rms_lin_pct": 26.776277968473348,
+   "onlyL_gm_peak_lin_model": [
+    112.83661073741708,
+    -0.8099999999999994
+   ],
+   "onlyL_id0_lin_model_mA_per_mm": 20.064072049874508,
+   "rms_lin_mA_per_mm": 9.58055090912049,
+   "rms_lin_pct": 26.77627784658981,
+   "gm_peak_lin_tcad": [
+    109.37823686985459,
+    -0.7099999999999993
+   ],
+   "gm_peak_lin_model": [
+    112.83657032819988,
+    -0.8099999999999994
+   ],
+   "id0_lin_tcad_model_mA_per_mm": [
+    29.894241588021305,
+    20.06407194586893
+   ],
+   "onlyL_rms_sat_mA_per_mm": 23.707630480629998,
+   "onlyL_rms_sat_pct": 2.9156501316002124,
+   "onlyL_gm_peak_sat_model": [
+    436.23828155510046,
+    -0.44999999999999907
+   ],
+   "onlyL_id0_sat_model_mA_per_mm": 468.8125832868586,
+   "rms_sat_mA_per_mm": 23.706103664384834,
+   "rms_sat_pct": 2.91546235821688,
+   "gm_peak_sat_tcad": [
+    395.9098630465956,
+    -0.5199999999999991
+   ],
+   "gm_peak_sat_model": [
+    436.23747657557567,
+    -0.44999999999999907
+   ],
+   "id0_sat_tcad_model_mA_per_mm": [
+    477.1867577682605,
+    468.8153676835764
+   ]
+  },
+  "100": {
+   "dV1mA_V": -0.28768904564685827,
+   "vth_lin_V": -0.7736190434924444,
+   "vth_sat_V": -0.837209358713984,
+   "dibl_V": -0.06359031522153968,
+   "sigma": 0.012846528327583774,
+   "v1mA_lin_V": -0.770685531343387,
+   "v1mA_sat_V": -1.0583745769902453,
+   "voff_model_V": -0.560959553254963,
+   "onlyL_rms_lin_mA_per_mm": 8.999148411284926,
+   "onlyL_rms_lin_pct": 25.74815023701461,
+   "onlyL_gm_peak_lin_model": [
+    84.90795503122112,
+    -0.7899999999999994
+   ],
+   "onlyL_id0_lin_model_mA_per_mm": 19.24125885621123,
+   "rms_lin_mA_per_mm": 8.933871704836841,
+   "rms_lin_pct": 25.56138207098513,
+   "gm_peak_lin_tcad": [
+    94.93136247421874,
+    -0.6499999999999992
+   ],
+   "gm_peak_lin_model": [
+    85.69594210534609,
+    -0.7199999999999993
+   ],
+   "id0_lin_tcad_model_mA_per_mm": [
+    28.195076322640798,
+    19.079183546085986
+   ],
+   "onlyL_rms_sat_mA_per_mm": 33.7186185199179,
+   "onlyL_rms_sat_pct": 4.318647575900325,
+   "onlyL_gm_peak_sat_model": [
+    409.8254346941328,
+    -0.30999999999999894
+   ],
+   "onlyL_id0_sat_model_mA_per_mm": 418.58423526695356,
+   "rms_sat_mA_per_mm": 80.99421496817294,
+   "rms_sat_pct": 10.373659582987614,
+   "gm_peak_sat_tcad": [
+    442.239856635112,
+    0.49000000000000177
+   ],
+   "gm_peak_sat_model": [
+    437.148167443409,
+    0.03000000000000136
+   ],
+   "id0_sat_tcad_model_mA_per_mm": [
+    380.03727387279764,
+    279.4271751952725
+   ]
+  },
+  "200": {
+   "dV1mA_V": -0.14359764260109398,
+   "vth_lin_V": -0.7387981512537134,
+   "vth_sat_V": -0.5969956368656395,
+   "dibl_V": 0.1418025143880739,
+   "sigma": -0.028646972603651292,
+   "v1mA_lin_V": -0.7219368299005953,
+   "v1mA_sat_V": -0.8655344725016892,
+   "voff_model_V": -0.5261386610162321,
+   "onlyL_rms_lin_mA_per_mm": 8.000958362877027,
+   "onlyL_rms_lin_pct": 23.987671200654884,
+   "onlyL_gm_peak_lin_model": [
+    57.75606450495802,
+    -0.7699999999999994
+   ],
+   "onlyL_id0_lin_model_mA_per_mm": 17.78276919555667,
+   "rms_lin_mA_per_mm": 8.063372381829085,
+   "rms_lin_pct": 24.17479465475008,
+   "gm_peak_lin_tcad": [
+    70.7851857842754,
+    -0.6299999999999992
+   ],
+   "gm_peak_lin_model": [
+    58.68379169401739,
+    -0.6699999999999993
+   ],
+   "id0_lin_tcad_model_mA_per_mm": [
+    25.3165946648054,
+    17.35005872241618
+   ],
+   "onlyL_rms_sat_mA_per_mm": 48.93099150386606,
+   "onlyL_rms_sat_pct": 6.708323296285976,
+   "onlyL_gm_peak_sat_model": [
+    374.9295812304663,
+    -0.12999999999999878
+   ],
+   "onlyL_id0_sat_model_mA_per_mm": 356.0438312761094,
+   "rms_sat_mA_per_mm": 130.32103691428944,
+   "rms_sat_pct": 17.8667061724919,
+   "gm_peak_sat_tcad": [
+    482.955436311638,
+    0.36000000000000165
+   ],
+   "gm_peak_sat_model": [
+    413.9606187687797,
+    0.4200000000000017
+   ],
+   "id0_sat_tcad_model_mA_per_mm": [
+    296.7652067951595,
+    139.07434234170137
+   ]
+  }
+ }
+}
