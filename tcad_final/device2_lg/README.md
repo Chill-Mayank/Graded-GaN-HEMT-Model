@@ -22,4 +22,6 @@ Runs 13-14 Dec 2026, 8 threads each, T-2022.03-SP2. The .plt files are kept outs
     1a53e77319e08cdb76223b8918f08ead  lg200/IdVg_n7_des.plt
 
 Check: the 50-nm pair reproduces V_th,lin = -0.8422 V and ELR DIBL = -0.3801 V (tcad_final/device2/expected_output.txt).
-To do: copy mk_lg.py from ~/Synopsys1/STDB/hemt into this folder.
+mk_lg.py (md5 dde27eaaf682784bfeeda2b18df2a153), copied from the server 14 Dec 2026. Usage, in a folder holding a copy
+of the frozen deck: `python3 mk_lg.py 100` (overwrites sde_dvs.cmd in place). Checked 14 Dec 2026: run on
+tcad_final/device2/sde_dvs.cmd it reproduces both L_G decks byte for byte (ba8f8d4c... and 2a8800d4...).
